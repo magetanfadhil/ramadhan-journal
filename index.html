@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jurnal Ramadhan Digital</title>
+    <style>
+        :root {
+            --primary: #0f766e; /* Hijau Islami */
+            --secondary: #d97706; /* Emas */
+            --bg: #f8fafc;
+            --text: #1e293b;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            color: #fcd34d;
+        }
+        header p {
+            margin-top: 0.5rem;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            display: grid;
+            gap: 1.5rem;
+        }
+        .card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--secondary);
+        }
+        .card h2 {
+            margin-top: 0;
+            color: var(--primary);
+            border-bottom: 2px dashed #e2e8f0;
+            padding-bottom: 0.5rem;
+        }
+        /* Checklist Styles */
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        .checklist-item input {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+        /* Tadarus Styles */
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .input-group input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #0d5f58;
+        }
+        /* Doa Styles */
+        .doa-box {
+            background-color: #f1f5f9;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        .doa-arab {
+            font-size: 1.8rem;
+            text-align: right;
+            font-family: 'Amiri', serif; /* Font arab opsional */
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        .doa-latin {
+            font-style: italic;
+            color: #475569;
+            margin-bottom: 0.5rem;
+        }
+        .doa-arti {
+            font-size: 0.95rem;
+        }
+        .inspiration {
+            text-align: center;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Jurnal Ramadhan</h1>
+        <p>Catatan Ibadah & Mutaba'ah Yaumiyah</p>
+    </header>
+
+    <div class="container">
+        <div class="card" style="border-top-color: var(--primary);">
+            <h2>💡 Tantangan Kebaikan Hari Ini</h2>
+            <p class="inspiration" id="daily-inspiration">"Berbagi makanan berbuka (takjil) kepada 1 orang terdekat."</p>
+        </div>
+
+        <div class="card">
+            <h2>✅ Checklist Ibadah Harian</h2>
+            <div id="checklist-container">
+                <label class="checklist-item"><input type="checkbox" id="puasa"> Puasa Ramadhan</label>
+                <label class="checklist-item"><input type="checkbox" id="subuh"> Shalat Subuh</label>
+                <label class="checklist-item"><input type="checkbox" id="dzuhur"> Shalat Dzuhur</label>
+                <label class="checklist-item"><input type="checkbox" id="ashar"> Shalat Ashar</label>
+                <label class="checklist-item"><input type="checkbox" id="maghrib"> Shalat Maghrib</label>
+                <label class="checklist-item"><input type="checkbox" id="isya"> Shalat Isya</label>
+                <label class="checklist-item"><input type="checkbox" id="tarawih"> Shalat Tarawih & Witir</label>
+                <label class="checklist-item"><input type="checkbox" id="dhuha"> Shalat Dhuha</label>
+                <label class="checklist-item"><input type="checkbox" id="tahajud"> Qiyamul Lail / Tahajud</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📖 Progress Tadarus Al-Qur'an</h2>
+            <div class="input-group">
+                <input type="text" id="juz-input" placeholder="Juz ke berapa? (misal: Juz 5)">
+                <input type="text" id="surah-input" placeholder="Surah & Ayat (misal: Al-Baqarah 1-20)">
+            </div>
+            <button onclick="saveTadarus()">Simpan Progress</button>
+            <p id="tadarus-status" style="margin-top: 10px; color: var(--primary); font-weight: bold;"></p>
+        </div>
+
+        <div class="card">
+            <h2>🤲 Doa-Doa Penting</h2>
+            <div class="doa-box">
+                <h3>Niat Puasa Ramadhan</h3>
+                <div class="doa-arab">نَوَيْتُ صَوْمَ غَدٍ عَنْ أَدَاءِ فَرْضِ شَهْرِ رَمَضَانَ هَذِهِ السَّنَةِ لِلَّهِ تَعَالَى</div>
+                <div class="doa-latin">"Nawaitu shauma ghadin 'an adaa'i fardhi syahri Ramadhaana haadzihis sanati lillaahi ta'aalaa."</div>
+                <div class="doa-arti">Artinya: "Aku berniat puasa esok hari untuk menunaikan fardhu di bulan Ramadhan tahun ini, karena Allah Ta'ala."</div>
+            </div>
+            <div class="doa-box">
+                <h3>Doa Berbuka Puasa</h3>
+                <div class="doa-arab">ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ، وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللَّهُ</div>
+                <div class="doa-latin">"Dzahabaz zhama'u wabtallatil 'uruuqu wa tsabatal ajru, insyaa Allah."</div>
+                <div class="doa-arti">Artinya: "Telah hilang rasa haus, dan urat-urat telah basah serta pahala telah ditetapkan, insya Allah."</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Inspirasi Harian
+        const inspirations = [
+            "Sedekah subuh walaupun hanya Rp 2.000",
+            "Membaca zikir pagi dan petang",
+            "Memaafkan kesalahan orang lain hari ini",
+            "Tersenyum dan mengucapkan salam kepada orang yang ditemui",
+            "Berbagi makanan berbuka (takjil) kepada 1 orang",
+            "Membantu pekerjaan rumah orang tua / pasangan"
+        ];
+        
+        // Pilih inspirasi acak
+        document.getElementById('daily-inspiration').innerText = inspirations[Math.floor(Math.random() * inspirations.length)];
+
+        // --- Logic Checklist menggunakan LocalStorage ---
+        const checkboxes = document.querySelectorAll('.checklist-item input');
+
+        // Load data saat halaman dibuka
+        checkboxes.forEach(box => {
+            const savedState = localStorage.getItem(box.id);
+            if(savedState === 'true') box.checked = true;
+
+            // Simpan otomatis setiap kali dicentang
+            box.addEventListener('change', () => {
+                localStorage.setItem(box.id, box.checked);
+            });
+        });
+
+        // --- Logic Tadarus ---
+        // Load status tadarus sebelumnya
+        document.getElementById('juz-input').value = localStorage.getItem('tadarusJuz') || '';
+        document.getElementById('surah-input').value = localStorage.getItem('tadarusSurah') || '';
+
+        function saveTadarus() {
+            const juz = document.getElementById('juz-input').value;
+            const surah = document.getElementById('surah-input').value;
+            
+            localStorage.setItem('tadarusJuz', juz);
+            localStorage.setItem('tadarusSurah', surah);
+            
+            const statusText = document.getElementById('tadarus-status');
+            statusText.innerText = "✅ Progress berhasil disimpan!";
+            setTimeout(() => statusText.innerText = '', 3000); // Hilang setelah 3 detik
+        }
+    </script>
+</body>
+</html>
